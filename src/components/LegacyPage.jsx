@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import parse from 'html-react-parser';
+import CoffeePreloader from './CoffeePreloader.jsx';
 
 function resolvePageAsset(source) {
   return new URL(source, `${window.location.origin}/`).href;
@@ -53,8 +54,15 @@ export default function LegacyPage({ template }) {
   const content = useMemo(
     () => parse(page.body, {
       replace(node) {
-        if (node.type !== 'tag' || node.name !== 'a') return;
-        if (typeof node.attribs?.href === 'string' && /^\s*javascript:/i.test(node.attribs.href)) {
+        if (node.type !== 'tag') return;
+        if (node.name === 'div' && node.attribs?.id === 'loading') {
+          return <CoffeePreloader />;
+        }
+        if (
+          node.name === 'a'
+          && typeof node.attribs?.href === 'string'
+          && /^\s*javascript:/i.test(node.attribs.href)
+        ) {
           node.attribs.href = '#';
           node.attribs['data-cixam-safe-javascript-link'] = 'true';
         }

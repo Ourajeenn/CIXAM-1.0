@@ -49,21 +49,359 @@
   position: fixed;
   z-index: 99998;
   inset: 0;
-  display: block;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
   background: #fff;
+  color: #172033;
 }
 
-#cixam-page.cixam-page-loading #loading-center {
+#cixam-page.cixam-page-loading #loading.cixam-coffee-preloader {
+  --coffee-background: #ffd84d;
+  --coffee-drink: #6f4e37;
+  --coffee-foreground: #172033;
+  --coffee-accent: #536dff;
+}
+
+.cixam-coffee-preloader__content {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+}
+
+.cixam-coffee-preloader__logo {
+  display: block;
+  width: 160px;
+  max-width: 62vw;
+  height: auto;
+  object-fit: contain;
+}
+
+.coffee {
   position: relative;
-  width: 100%;
-  height: 100%;
+  width: 21.5em;
+  height: 9em;
+  max-width: 88vw;
+  font-size: clamp(12px, 4vw, 16px);
 }
 
-#cixam-page.cixam-page-loading #loading-center-absolute {
+.coffee::before {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  top: 7.5em;
+  display: block;
+  width: 100%;
+  border-bottom: 0.25em dashed var(--coffee-accent);
+  content: "";
+}
+
+.coffee__cup,
+.coffee__cup-part,
+.coffee__cup-handle,
+.coffee__steam-part {
+  animation-duration: 8s;
+  animation-iteration-count: infinite;
+}
+
+.coffee__cup,
+.coffee__cup-part,
+.coffee__cup-handle {
+  animation-timing-function: cubic-bezier(0.9, 0, 0.1, 1);
+}
+
+.coffee__cup {
+  position: relative;
+  width: 11.25em;
+  height: 9em;
+  animation-name: cixam-coffee-cup;
+  transform: translateX(-50%);
+}
+
+.coffee__cup-part {
+  position: absolute;
+  background-color: var(--coffee-background);
+}
+
+.coffee__cup-part--a {
+  top: 4.3em;
+  width: 11.25em;
+  height: 4.7em;
+  border-radius: 5.625em 5.625em 5.625em 5.625em / 2em 2em 2.7em 2.7em;
+  box-shadow: 0 0 0 0.3em var(--coffee-foreground) inset;
+  animation-name: cixam-coffee-cup-part-a;
+}
+
+.coffee__cup-part--b {
+  top: 4.3em;
+  width: 11.25em;
+  height: 4em;
+  border-radius: 5.625em / 2em;
+  box-shadow: 0 0 0 0.2em var(--coffee-foreground) inset;
+  animation-name: cixam-coffee-cup-part-b;
+  background-color: transparent;
+}
+
+.coffee__cup-part--c {
+  top: 7.1em;
+  left: 3.925em;
+  width: 3.4em;
+  height: 0.9em;
+  border-radius: 1.7em / 0.45em;
+  box-shadow: 0 0 0 0.2em var(--coffee-foreground) inset;
+  animation-name: cixam-coffee-cup-part-c;
+}
+
+.coffee__cup-part--d,
+.coffee__cup-part--e,
+.coffee__cup-part--f {
+  z-index: 1;
+}
+
+.coffee__cup-part--d {
+  top: 2.55em;
+  left: 2.025em;
+  width: 7.2em;
+  height: 5.15em;
+  border-radius: 3.6em 3.6em 3.3em 3.3em / 1em 1em 3.5em 3.5em;
+  box-shadow: 0 0 0 0.2em var(--coffee-foreground) inset;
+  animation-name: cixam-coffee-cup-part-d;
+}
+
+.coffee__cup-part--e {
+  top: 2.65em;
+  left: 2.125em;
+  width: 7em;
+  height: 2em;
+  border-radius: 3.5em / 1em;
+  background-color: var(--coffee-drink);
+  box-shadow: 0 0 0 0.2em var(--coffee-foreground) inset, 0 1em 0 var(--coffee-background) inset;
+  animation-name: cixam-coffee-cup-part-e;
+}
+
+.coffee__cup-part--f {
+  top: 4.1em;
+  left: 5.925em;
+  width: 4.8em;
+  height: 3em;
+  background-color: transparent;
+  color: var(--coffee-foreground);
+  animation-name: cixam-coffee-cup-part-f;
+}
+
+.coffee__cup-handle {
+  animation-name: cixam-coffee-cup-handle;
+}
+
+.coffee__steam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 3.5em;
+  height: 3.5em;
+  color: var(--coffee-accent);
+  transform: translateX(-50%);
+}
+
+.coffee__steam--right {
+  right: 0;
+  left: auto;
+  transform: translateX(50%);
+}
+
+.coffee__steam-part {
+  stroke-dashoffset: 48;
+  animation-name: cixam-coffee-steam-left;
+  animation-timing-function: linear;
+}
+
+.coffee__steam--right .coffee__steam-part {
+  stroke-dashoffset: 35;
+  animation-name: cixam-coffee-steam-right;
+}
+
+.coffee__steam-part--a {
+  stroke-dasharray: 24 142;
+}
+
+.coffee__steam-part--b {
+  stroke-dasharray: 30 8 10 130;
+}
+
+.coffee__steam-part--c {
+  stroke-dasharray: 15 6 1 134;
+}
+
+.coffee__steam-part--d {
+  stroke-dasharray: 18 6 1 90;
+}
+
+.coffee__steam-part--e {
+  stroke-dasharray: 25 6 4 76;
+}
+
+@keyframes cixam-coffee-cup {
+  from,
+  25%,
+  75%,
+  to {
+    left: 0;
+  }
+
+  50% {
+    left: 21.5em;
+  }
+}
+
+@keyframes cixam-coffee-cup-part-a {
+  from,
+  50%,
+  to {
+    width: 11.25em;
+  }
+
+  25%,
+  75% {
+    width: calc(11.25em + 21.5em);
+  }
+}
+
+@keyframes cixam-coffee-cup-part-b {
+  from,
+  50%,
+  to {
+    width: 11.25em;
+  }
+
+  25%,
+  75% {
+    width: calc(11.25em + 21.5em);
+  }
+}
+
+@keyframes cixam-coffee-cup-part-c {
+  from,
+  50%,
+  to {
+    width: 3.4em;
+  }
+
+  25%,
+  75% {
+    width: calc(3.4em + 21.5em);
+  }
+}
+
+@keyframes cixam-coffee-cup-part-d {
+  from,
+  50%,
+  to {
+    width: 7.2em;
+  }
+
+  25%,
+  75% {
+    width: calc(7.2em + 21.5em);
+  }
+}
+
+@keyframes cixam-coffee-cup-part-e {
+  from,
+  50%,
+  to {
+    width: 7em;
+    box-shadow: 0 0 0 0.2em var(--coffee-foreground) inset, 0 1em 0 var(--coffee-background) inset;
+  }
+
+  25%,
+  75% {
+    width: calc(7em + 21.5em);
+    box-shadow: 0 0 0 0.2em var(--coffee-foreground) inset, 0 1.5em 0 var(--coffee-background) inset;
+  }
+}
+
+@keyframes cixam-coffee-cup-part-f {
+  from,
+  to {
+    left: 5.925em;
+    z-index: 0;
+  }
+
+  25%,
+  75% {
+    left: calc(5.925em + 8.35em);
+  }
+
+  50% {
+    left: 0.525em;
+    z-index: 0;
+  }
+
+  50.01% {
+    left: 0.525em;
+    z-index: 1;
+  }
+}
+
+@keyframes cixam-coffee-cup-handle {
+  from,
+  to {
+    animation-timing-function: ease-in;
+    d: path("M64,4.413s6.64-2.913,11-2.913c11.739,0,19.5,10.759,19.5,22.497,0,23.475-45,22.497-45,22.497");
+    transform: translate(0, 0);
+  }
+
+  10%,
+  40%,
+  60%,
+  90% {
+    animation-timing-function: ease-out;
+    d: path("M48.036,4.415s-.03-2.913-.049-2.913c-.052,0-.087,10.759-.087,22.497,0,23.475,.2,22.497,.2,22.497");
+    transform: translate(0, 15px);
+  }
+
+  50% {
+    animation-timing-function: ease-in;
+    d: path("M32,4.413s-6.64-2.913-11-2.913C9.261,1.5,1.5,12.259,1.5,23.997c0,23.475,45,22.497,45,22.497");
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes cixam-coffee-steam-left {
+  from {
+    stroke-dashoffset: 48;
+  }
+
+  25%,
+  to {
+    stroke-dashoffset: -66;
+  }
+}
+
+@keyframes cixam-coffee-steam-right {
+  from,
+  50% {
+    stroke-dashoffset: 35;
+  }
+
+  75%,
+  to {
+    stroke-dashoffset: -76;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coffee *,
+  .coffee::before {
+    animation: none !important;
+  }
+
+  .coffee__cup {
+    left: 50%;
+  }
+
+  .coffee__cup-part--f {
+    left: 5.925em;
+  }
 }
 
 .tp-header-logo img {
