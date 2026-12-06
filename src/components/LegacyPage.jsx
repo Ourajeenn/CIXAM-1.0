@@ -36,6 +36,11 @@ export default function LegacyPage({ template }) {
   const [pageReady, setPageReady] = useState(false);
   const page = useMemo(() => {
     const documentNode = new DOMParser().parseFromString(template, 'text/html');
+    documentNode.querySelectorAll('.main-menu nav > ul > li').forEach((item) => {
+      const link = [...item.children].find((child) => child.localName === 'a');
+      const label = link?.textContent?.trim().toLowerCase();
+      if (label === 'pages' || label === 'blog') item.remove();
+    });
     const scripts = [...documentNode.querySelectorAll('script')];
     scripts.forEach((script) => script.remove());
 

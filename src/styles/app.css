@@ -411,6 +411,19 @@
   object-fit: contain;
 }
 
+@media (max-width: 1200px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+@media (max-width: 1199px) {
+  .tp-header-2 .tp-header-2-right .tp-header-logo {
+    margin-right: 0;
+  }
+}
+
 .tp-header-2 .offcanvas-open-btn {
   display: grid;
   place-items: center;
@@ -561,6 +574,20 @@ body .back-to-top-wrapper.back-to-top-btn-show {
   .cixam-hero-search input {
     height: 44px;
     font-size: 15px;
+  }
+}
+
+@media (max-width: 575px) {
+  #cixam-page .offcanvas__area {
+    width: min(380px, calc(100vw - 32px));
+  }
+
+  .tp-header-2 .tp-header-2-contact {
+    gap: 8px;
+  }
+
+  .tp-header-2 .offcanvas-btn {
+    margin-left: 8px;
   }
 }
 
