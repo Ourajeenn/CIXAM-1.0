@@ -42,9 +42,9 @@ function SiteHeader({ scrolled }) {
         </summary>
         <ul>
           <li><a href="/candidat">Tableau de bord apprenant</a></li>
-          <li><a href="/admin">Tableau de bord administrateur</a></li>
-          <li><a href="/student-profile.html">Mon profil</a></li>
-          <li><a href="/student-setting-profile.html">Modifier mon profil</a></li>
+          <li><a href="/admin/instructor-dashboard.html">Tableau de bord administrateur</a></li>
+          <li><a href="/candidat/student-profile.html">Mon profil</a></li>
+          <li><a href="/candidat/student-setting-profile.html">Modifier mon profil</a></li>
           <li><a href="/login.html">Se déconnecter</a></li>
         </ul>
       </details>
@@ -671,7 +671,7 @@ function AdminDashboard() {
           Ne saisissez pas de données personnelles ou confidentielles.
         </p>
         <div className="cixam-admin-grid">
-          <a className="cixam-learning-card" href="/instructor-dashboard.html">
+          <a className="cixam-learning-card" href="/admin/instructor-dashboard.html">
             <span className="cixam-card-kicker">Gestion</span>
             <h2>Vue d’ensemble</h2>
             <p>Ouvrir le tableau de bord administratif existant.</p>

@@ -3,6 +3,552 @@
   box-sizing: border-box;
 }
 
+.cixam-contact-page,
+.cixam-contact-page * {
+  box-sizing: border-box;
+}
+
+.cixam-contact-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  color: #172033;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.cixam-contact-header {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  border-bottom: 1px solid rgba(23, 32, 51, 0.08);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+}
+
+.cixam-contact-header__inner {
+  display: grid;
+  width: min(1200px, calc(100% - 48px));
+  min-height: 78px;
+  grid-template-columns: minmax(150px, 1fr) auto minmax(150px, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  margin: 0 auto;
+}
+
+.cixam-contact-brand img {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+}
+
+.cixam-contact-header .cixam-site-navigation {
+  width: auto;
+}
+
+.cixam-contact-header__cta {
+  justify-self: end;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: #1b70ed;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cixam-contact-main {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 5rem) 0 4rem;
+}
+
+.cixam-contact-intro {
+  max-width: 760px;
+  margin: 0 auto 2.25rem;
+  text-align: center;
+}
+
+.cixam-contact-intro > span {
+  color: #1b70ed;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.cixam-contact-intro h1 {
+  margin: 0.75rem 0;
+  color: #172033;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.cixam-contact-intro p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #647087;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.cixam-appointment {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid #e4e9f1;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(25, 45, 80, 0.08);
+}
+
+.cixam-appointment__choices,
+.cixam-appointment__details {
+  min-width: 0;
+}
+
+.cixam-appointment__details {
+  padding-left: clamp(0px, 3vw, 2rem);
+  border-left: 1px solid #e7ebf2;
+}
+
+.cixam-contact-section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 1.15rem;
+}
+
+.cixam-contact-section-heading > span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #eaf2ff;
+  color: #1b70ed;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.cixam-contact-section-heading h2 {
+  margin: 0 0 0.25rem;
+  color: #172033;
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+
+.cixam-contact-section-heading p {
+  margin: 0;
+  color: #768196;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.cixam-appointment-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 2rem;
+}
+
+.cixam-appointment-service {
+  position: relative;
+  display: flex;
+  min-height: 118px;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 2rem 1rem 1rem;
+  border: 1px solid #e1e6ef;
+  border-radius: 14px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.cixam-appointment-service:hover {
+  transform: translateY(-2px);
+  border-color: #9bbdf5;
+}
+
+.cixam-appointment-service.is-selected {
+  border-color: #1b70ed;
+  background: #f5f9ff;
+}
+
+.cixam-appointment-service input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.cixam-appointment-service strong {
+  color: #172033;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.cixam-appointment-service small {
+  color: #758096;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.cixam-appointment-service__check {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  color: transparent;
+  font-size: 0.8rem;
+}
+
+.cixam-appointment-service.is-selected .cixam-appointment-service__check {
+  color: #1b70ed;
+}
+
+.cixam-contact-section-heading--date {
+  margin-top: 0.5rem;
+}
+
+.cixam-appointment-slot-picker {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.cixam-contact-field {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.cixam-contact-field > span,
+.cixam-contact-times legend {
+  color: #35415a;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.cixam-contact-field small {
+  color: #8992a2;
+  font-weight: 400;
+}
+
+.cixam-contact-field input,
+.cixam-contact-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #dfe5ef;
+  border-radius: 10px;
+  outline: 0;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.cixam-contact-field input:focus,
+.cixam-contact-field textarea:focus {
+  border-color: #1b70ed;
+  box-shadow: 0 0 0 3px rgba(27, 112, 237, 0.12);
+}
+
+.cixam-contact-field textarea {
+  resize: vertical;
+}
+
+.cixam-contact-times {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cixam-contact-times legend {
+  margin-bottom: 0.55rem;
+  padding: 0;
+}
+
+.cixam-contact-times > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.cixam-contact-times button {
+  min-height: 40px;
+  border: 1px solid #dfe5ef;
+  border-radius: 9px;
+  background: #fff;
+  color: #35415a;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.cixam-contact-times button:hover,
+.cixam-contact-times button.is-selected {
+  border-color: #1b70ed;
+  background: #1b70ed;
+  color: #fff;
+}
+
+.cixam-contact-submit {
+  display: flex;
+  width: 100%;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border: 0;
+  border-radius: 999px;
+  background: #1b70ed;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.cixam-contact-submit:hover {
+  transform: translateY(-1px);
+  background: #125cc8;
+}
+
+.cixam-contact-feedback {
+  margin: 0.8rem 0 0;
+  color: #225b43;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.cixam-contact-feedback[role="alert"] {
+  color: #a12e26;
+}
+
+.cixam-contact-feedback a {
+  color: #145fc7;
+  font-weight: 750;
+}
+
+.cixam-contact-privacy {
+  margin: 0.9rem 0 0;
+  color: #818a9b;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.cixam-appointment-preferences {
+  margin: 1.35rem 0 1.1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e7ebf2;
+}
+
+.cixam-appointment-preferences h3 {
+  margin: 0 0 1.1rem;
+  color: #172033;
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+.cixam-appointment-preferences__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.cixam-appointment-preferences__group {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.cixam-appointment-preferences fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cixam-appointment-preferences legend,
+.cixam-reminder-range > span:first-child {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  color: #35415a;
+  font-size: 0.87rem;
+  font-weight: 750;
+}
+
+.cixam-preference-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.55rem 0;
+  color: #58647a;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.cixam-preference-choice input,
+.cixam-extra-options input {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  accent-color: #1b70ed;
+}
+
+.cixam-reminder-options > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+  color: #58647a;
+  font-size: 0.84rem;
+}
+
+.cixam-reminder-options input {
+  width: 36px;
+  height: 20px;
+  flex: 0 0 auto;
+  accent-color: #1b70ed;
+  cursor: pointer;
+}
+
+.cixam-reminder-range {
+  display: grid;
+  gap: 0.45rem;
+  color: #58647a;
+  font-size: 0.83rem;
+}
+
+.cixam-reminder-range input {
+  width: 100%;
+  accent-color: #1b70ed;
+}
+
+.cixam-reminder-range__bounds {
+  display: flex;
+  justify-content: space-between;
+  color: #818a9b;
+}
+
+.cixam-reminder-range > strong {
+  justify-self: center;
+  color: #1b70ed;
+  font-size: 0.84rem;
+}
+
+.cixam-extra-options > label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.55rem 0;
+  color: #58647a;
+  font-size: 0.81rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.cixam-extra-options input {
+  margin: 0.1rem 0 0;
+}
+
+.cixam-contact-help {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  color: #667187;
+  font-size: 0.9rem;
+}
+
+.cixam-contact-help a {
+  color: #145fc7;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .cixam-contact-header__inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .cixam-contact-header .cixam-site-navigation {
+    display: none;
+  }
+
+  .cixam-appointment {
+    grid-template-columns: 1fr;
+  }
+
+  .cixam-appointment__details {
+    padding: 1.75rem 0 0;
+    border-top: 1px solid #e7ebf2;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .cixam-contact-header__inner {
+    width: calc(100% - 32px);
+    min-height: 68px;
+    gap: 0.75rem;
+  }
+
+  .cixam-contact-brand img {
+    width: 128px;
+  }
+
+  .cixam-contact-header__cta {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .cixam-contact-main {
+    width: calc(100% - 28px);
+    padding-top: 2.5rem;
+  }
+
+  .cixam-contact-intro p {
+    font-size: 0.95rem;
+  }
+
+  .cixam-appointment {
+    gap: 1.4rem;
+    padding: 1.1rem;
+    border-radius: 18px;
+  }
+
+  .cixam-appointment-services {
+    grid-template-columns: 1fr;
+  }
+
+  .cixam-appointment-service {
+    min-height: 88px;
+  }
+
+  .cixam-appointment-slot-picker {
+    grid-template-columns: 1fr;
+  }
+
+  .cixam-appointment-preferences__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cixam-contact-help {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
 .cixam-site-navigation {
   position: relative;
   z-index: 20;
@@ -12,6 +558,7 @@
 
 .cixam-site-navigation > ul {
   display: flex !important;
+  width: 100%;
   align-items: center;
   justify-content: center;
   gap: clamp(0.75rem, 1.8vw, 1.65rem);
@@ -29,6 +576,10 @@
 .cixam-site-navigation > ul > li {
   position: relative;
   width: auto;
+}
+
+.cixam-site-navigation > ul > li:last-child {
+  margin-left: auto;
 }
 
 .cixam-site-navigation a,

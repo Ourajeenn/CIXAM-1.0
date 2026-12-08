@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import LearningPage from './components/LearningPage.jsx';
 import LegacyPage from './components/LegacyPage.jsx';
 import PlaceholderPage from './components/PlaceholderPage.jsx';
+import ContactPage from './components/ContactPage.jsx';
 import { learningRoutePaths, placeholderPageRoutes } from './pageAliases.js';
 
 const placeholderPageNames = new Set(placeholderPageRoutes);
@@ -46,6 +47,8 @@ export default function App() {
   }, [loadTemplate]);
 
   if (learningRoute && learningRoute !== 'candidat') return <LearningPage route={learningRoute} />;
+
+  if (pageName === 'contact.html') return <ContactPage />;
 
   if (loadError) {
     return <main className="cixam-not-found" role="alert">Impossible de charger cette page : {loadError}</main>;

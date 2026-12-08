@@ -6,6 +6,7 @@ export default function SiteNavigation() {
         <li><a href="/parcours">Parcours</a></li>
         <li><a href="/reviser">Réviser</a></li>
         <li><a href="/entrainement">S’entraîner</a></li>
+        <li><a className="cixam-contact-nav-link" href="/contact.html">Contact</a></li>
       </ul>
     </nav>
   );

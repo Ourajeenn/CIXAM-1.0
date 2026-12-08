@@ -54,6 +54,7 @@ function emitPageEntrypoints() {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
     <meta name="theme-color" content="#172033" />
     <title>${title}</title>
     <link rel="icon" type="image/png" href="/assets/img/logo/cixam-logo.png" />
@@ -76,6 +77,15 @@ function emitPageEntrypoints() {
           ?? 'Cixam - Plateforme de formation en ligne';
 
         emitEntrypoint(pageName, title);
+
+        const destination = page.startsWith('admin/')
+          ? 'admin'
+          : page.startsWith('apprenant/')
+            ? 'candidat'
+            : page.startsWith('profile/')
+              ? (/^instructor-/i.test(pageName) ? 'admin' : 'candidat')
+              : '';
+        if (destination) emitEntrypoint(`${destination}/${pageName}`, title);
       }
 
       for (const pageName of placeholderPageRoutes) {

@@ -13,7 +13,7 @@ export default function PlaceholderPage({ pageName }) {
     <>
       <main className="cixam-not-found cixam-placeholder">
         <a className="cixam-placeholder-logo" href="/" aria-label="Cixam — accueil">
-          <img src="/assets/img/logo/cixam-logo.png" alt="Cixam" />
+          <img src="/assets/img/logo/cixam-logo-yellow-bulb.png" alt="Cixam" />
         </a>
         <p>Cette page est en cours de préparation.</p>
         <h1>{title}</h1>

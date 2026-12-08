@@ -20,25 +20,29 @@ function resolvePageAsset(source) {
 
 function appendScript(sourceScript) {
   return new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-
-    for (const attribute of sourceScript.attributes) {
-      if (attribute.name !== 'src') {
-        script.setAttribute(attribute.name, attribute.value);
+    const source = sourceScript.getAttribute('src');
+    if (!source) {
+      if (sourceScript.textContent.trim()) {
+        reject(new Error('Les scripts intégrés aux modèles historiques sont désactivés.'));
+      } else {
+        resolve(null);
       }
+      return;
     }
 
-    if (sourceScript.src) {
-      script.async = false;
-      script.src = resolvePageAsset(sourceScript.getAttribute('src'));
-      script.onload = () => resolve(script);
-      script.onerror = () => reject(new Error(`Impossible de charger le script ${script.src}`));
-    } else {
-      script.textContent = sourceScript.textContent;
+    const scriptUrl = new URL(source, `${window.location.origin}/`);
+    if (scriptUrl.origin !== window.location.origin || !scriptUrl.pathname.startsWith('/assets/')) {
+      reject(new Error('Un script externe ou hors du dossier des ressources a été bloqué.'));
+      return;
     }
+
+    const script = document.createElement('script');
+    script.async = false;
+    script.src = scriptUrl.href;
+    script.onload = () => resolve(script);
+    script.onerror = () => reject(new Error(`Impossible de charger le script ${script.src}`));
 
     document.body.appendChild(script);
-    if (!sourceScript.src) resolve(script);
   });
 }
 
@@ -48,6 +52,32 @@ export default function LegacyPage({ template, learnerDashboard = false, pageNam
   const [pageReady, setPageReady] = useState(false);
   const page = useMemo(() => {
     const documentNode = new DOMParser().parseFromString(template, 'text/html');
+    documentNode.querySelectorAll('*').forEach((element) => {
+      [...element.attributes].forEach((attribute) => {
+        if (/^on/i.test(attribute.name)) element.removeAttribute(attribute.name);
+      });
+      if (element.matches('a[href]')) {
+        const href = element.getAttribute('href').trim();
+        if (/^\s*(?:javascript|vbscript|data):/i.test(href)) {
+          element.setAttribute('href', '#');
+        }
+      }
+    });
+    documentNode.querySelectorAll('[src], [poster], [data-background]').forEach((element) => {
+      ['src', 'poster', 'data-background'].forEach((attribute) => {
+        const source = element.getAttribute(attribute);
+        if (!source) return;
+        if (/^\.?\/?assets\//i.test(source)) {
+          const assetPath = source.replace(/^\.?\/?assets\//i, '/assets/');
+          element.setAttribute(
+            attribute,
+            attribute === 'src' && /\/logo\/cixam-logo\.png$/i.test(assetPath)
+              ? assetPath.replace(/cixam-logo\.png$/i, 'cixam-logo-yellow-bulb.png')
+              : assetPath,
+          );
+        }
+      });
+    });
     documentNode.querySelectorAll('.main-menu nav > ul > li').forEach((item) => {
       const link = [...item.children].find((child) => child.localName === 'a');
       const label = link?.textContent?.trim().toLowerCase();
@@ -58,9 +88,9 @@ export default function LegacyPage({ template, learnerDashboard = false, pageNam
     if (accountMenu) {
       accountMenu.innerHTML = `
         <li><a href="/candidat">Tableau de bord apprenant</a></li>
-        <li><a href="/admin">Tableau de bord administrateur</a></li>
-        <li><a href="/student-profile.html">Mon profil</a></li>
-        <li><a href="/student-setting-profile.html">Modifier mon profil</a></li>
+        <li><a href="/admin/instructor-dashboard.html">Tableau de bord administrateur</a></li>
+        <li><a href="/candidat/student-profile.html">Mon profil</a></li>
+        <li><a href="/candidat/student-setting-profile.html">Modifier mon profil</a></li>
         <li><a href="/login.html">Se déconnecter</a></li>
       `;
     }
@@ -85,7 +115,9 @@ export default function LegacyPage({ template, learnerDashboard = false, pageNam
     if (pageName.startsWith('student-')) {
       const studentMenuDestinations = new Map([
         ['student-dashboard.html', '/candidat'],
-        ['instructor-dashboard.html', '/admin'],
+        ['instructor-dashboard.html', '/admin/instructor-dashboard.html'],
+        ['student-profile.html', '/candidat/student-profile.html'],
+        ['student-setting-profile.html', '/candidat/student-setting-profile.html'],
         ['student-enroll-course.html', '/parcours'],
         ['instructor-my-course.html', '/parcours'],
         ['student-my-quiz.html', '/candidat#erreurs'],

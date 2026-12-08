@@ -4,16 +4,24 @@ const storageKey = 'cixam.cart.v1';
 const cartEventName = 'cixam:cart-updated';
 
 function validateCart(items) {
-  if (!Array.isArray(items) || !items.every((item) => (
+  if (!Array.isArray(items) || items.length > 50 || !items.every((item) => (
     item
-    && typeof item.id === 'string'
-    && typeof item.name === 'string'
+    && typeof item.id === 'string' && item.id.length > 0 && item.id.length <= 120
+    && typeof item.name === 'string' && item.name.length > 0 && item.name.length <= 200
     && Number.isFinite(item.price)
-    && item.price >= 0
+    && item.price >= 0 && item.price <= 1_000_000
     && Number.isInteger(item.quantity)
-    && item.quantity > 0
-    && typeof item.currency === 'string'
+    && item.quantity > 0 && item.quantity <= 99
+    && ['EUR', 'USD', 'GBP'].includes(item.currency)
     && typeof item.image === 'string'
+    && (() => {
+      try {
+        const image = new URL(item.image, window.location.origin);
+        return image.origin === window.location.origin && image.pathname.startsWith('/assets/');
+      } catch {
+        return false;
+      }
+    })()
   ))) {
     throw new Error('Les données du panier sont invalides.');
   }
@@ -21,10 +29,9 @@ function validateCart(items) {
 }
 
 export function readCart() {
-  const stored = window.localStorage.getItem(storageKey);
-  if (stored === null) return [];
-
   try {
+    const stored = window.localStorage.getItem(storageKey);
+    if (stored === null) return [];
     return validateCart(JSON.parse(stored));
   } catch (error) {
     if (error instanceof SyntaxError) {

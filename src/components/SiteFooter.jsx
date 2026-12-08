@@ -18,7 +18,7 @@ export default function SiteFooter() {
       <div className="cixam-site-footer__main">
         <div className="cixam-site-footer__brand">
           <a href="/" aria-label="CIXAM — accueil">
-            <img src="/assets/img/logo/cixam-logo.png" alt="CIXAM" />
+            <img src="/assets/img/logo/cixam-logo-yellow-bulb.png" alt="CIXAM" />
           </a>
           <p>Votre préparation à l’examen civique, à votre rythme.</p>
         </div>
@@ -47,6 +47,15 @@ export default function SiteFooter() {
         <span>© 2026 CIXAM. Tous droits réservés.</span>
         <a href="mailto:cixam@outlook.fr">Une question ? Écrivez-nous</a>
       </div>
+      <nav className="cixam-site-footer__legal" aria-label="Informations complémentaires">
+        <ul>
+          <li><span>Mentions légales</span></li>
+          <li><span>Politique de confidentialité</span></li>
+          <li><span>Plan du site</span></li>
+          <li><span>Déclaration d’accessibilité</span></li>
+          <li><span>Gestion des cookies</span></li>
+        </ul>
+      </nav>
     </footer>
   );
 }

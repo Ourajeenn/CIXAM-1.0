@@ -49,7 +49,7 @@ export default function CoffeePreloader() {
             </g>
           </svg>
         </div>
-        <img className="cixam-coffee-preloader__logo" src="/assets/img/logo/cixam-logo.png" alt="Cixam" />
+        <img className="cixam-coffee-preloader__logo" src="/assets/img/logo/cixam-logo-yellow-bulb.png" alt="Cixam" />
       </div>
     </div>
   );

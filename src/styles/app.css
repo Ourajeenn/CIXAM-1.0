@@ -102,6 +102,26 @@
   font-size: 0.85rem;
 }
 
+.cixam-site-footer__legal {
+  margin: 1.25rem calc(-1 * max(24px, (100% - 1120px) / 2)) -1.25rem;
+  padding: 0.65rem max(24px, calc((100% - 1120px) / 2));
+  background: #14533f;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.75rem;
+}
+
+.cixam-site-footer__legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.25rem;
+}
+
+.cixam-site-footer__legal a {
+  color: inherit;
+}
+
 .cixam-site-footer :focus-visible {
   outline: 2px solid #f4c542;
   outline-offset: 3px;
@@ -155,10 +175,16 @@
 
 .cixam-coffee-preloader__logo {
   display: block;
-  width: 160px;
-  max-width: 62vw;
+  width: 260px;
+  max-width: 70vw;
   height: auto;
+  margin-top: 1rem;
   object-fit: contain;
+}
+
+#cixam-page .tp-dashboard-banner-shape img,
+#cixam-page .tp-instructor-avatar img {
+  transform: translateY(8px);
 }
 
 .coffee {
@@ -1486,6 +1512,18 @@ body #cixam-page .back-to-top-wrapper.back-to-top-btn-show {
     align-items: flex-start;
     flex-direction: column;
     gap: 0.35rem;
+  }
+
+  .cixam-site-footer__legal {
+    margin-right: -20px;
+    margin-left: -20px;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .cixam-site-footer__legal ul {
+    justify-content: flex-start;
+    column-gap: 1rem;
   }
 
   .cixam-profile-editor .tp-profile-box {
