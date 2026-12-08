@@ -503,6 +503,10 @@
   flex: none;
 }
 
+#cixam-page .cixam-home-theme-grid .tp-category-item {
+  height: 100%;
+}
+
 #cixam-page .cixam-transcription-course .tp-course-thumb > a {
   position: relative;
   display: block;
