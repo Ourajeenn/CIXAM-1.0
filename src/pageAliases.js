@@ -58,6 +58,14 @@ export const placeholderPageRoutes = [
   'student-setting-social.html',
 ];
 
+export const learningRoutePaths = [
+  'parcours',
+  'reviser',
+  'entrainement',
+  'candidat',
+  'admin',
+];
+
 export function getPlaceholderPageTitle(pageName) {
   return pageName
     .replace(/\.html$/i, '')

@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import LearningPage from './components/LearningPage.jsx';
 import LegacyPage from './components/LegacyPage.jsx';
 import PlaceholderPage from './components/PlaceholderPage.jsx';
-import { placeholderPageRoutes } from './pageAliases.js';
+import { learningRoutePaths, placeholderPageRoutes } from './pageAliases.js';
 
 const placeholderPageNames = new Set(placeholderPageRoutes);
+const learningRoutes = new Set(learningRoutePaths);
 
 const pageTemplates = import.meta.glob('./pages/**/*.html', {
   query: '?raw',
@@ -21,8 +23,14 @@ function getPageName() {
   return lastPathPart || 'index.html';
 }
 
+function getLearningRoute() {
+  const route = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  return learningRoutes.has(route) ? route : '';
+}
+
 export default function App() {
-  const pageName = getPageName();
+  const learningRoute = getLearningRoute();
+  const pageName = learningRoute === 'candidat' ? 'student-dashboard.html' : getPageName();
   const loadTemplate = templatesByFileName.get(pageName);
   const [template, setTemplate] = useState('');
   const [loadError, setLoadError] = useState('');
@@ -36,6 +44,8 @@ export default function App() {
         setLoadError(error instanceof Error ? error.message : String(error));
       });
   }, [loadTemplate]);
+
+  if (learningRoute && learningRoute !== 'candidat') return <LearningPage route={learningRoute} />;
 
   if (loadError) {
     return <main className="cixam-not-found" role="alert">Impossible de charger cette page : {loadError}</main>;
@@ -56,5 +66,12 @@ export default function App() {
 
   if (!template) return <main className="cixam-not-found" aria-live="polite">Chargement…</main>;
 
-  return <LegacyPage key={window.location.pathname} template={template} />;
+  return (
+    <LegacyPage
+      key={window.location.pathname}
+      template={template}
+      learnerDashboard={learningRoute === 'candidat'}
+      pageName={pageName}
+    />
+  );
 }

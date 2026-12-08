@@ -2,7 +2,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { getPlaceholderPageTitle, placeholderPageRoutes } from './src/pageAliases.js';
+import {
+  getPlaceholderPageTitle,
+  learningRoutePaths,
+  placeholderPageRoutes,
+} from './src/pageAliases.js';
 
 function getHtmlPages(directory, parent = '') {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -52,7 +56,7 @@ function emitPageEntrypoints() {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#172033" />
     <title>${title}</title>
-    <link rel="icon" type="image/svg+xml" href="/assets/img/logo/cixam-mark.svg" />
+    <link rel="icon" type="image/png" href="/assets/img/logo/cixam-logo.png" />
     ${styles}
   </head>
   <body>
@@ -76,6 +80,15 @@ function emitPageEntrypoints() {
 
       for (const pageName of placeholderPageRoutes) {
         emitEntrypoint(pageName, `${getPlaceholderPageTitle(pageName)} | Cixam`);
+      }
+
+      for (const route of learningRoutePaths) {
+        const title = route === 'admin'
+          ? 'Tableau de bord administrateur'
+          : route === 'candidat'
+            ? 'Tableau de bord apprenant'
+            : `${getPlaceholderPageTitle(route)} | CIXAM`;
+        emitEntrypoint(`${route}/index.html`, `${title} | CIXAM`);
       }
     },
   };
