@@ -12,6 +12,14 @@ const preparationLinks = [
   { href: '/candidat', label: 'Espace apprenant' },
 ];
 
+const legalLinks = [
+  { href: '/mentions-legales.html', label: 'Mentions légales' },
+  { href: '/politique-de-confidentialite.html', label: 'Politique de confidentialité' },
+  { href: '/plan-du-site.html', label: 'Plan du site' },
+  { href: '/declaration-accessibilite.html', label: 'Déclaration d’accessibilité' },
+  { href: '/gestion-des-cookies.html', label: 'Gestion des cookies' },
+];
+
 export default function SiteFooter() {
   return (
     <footer className="cixam-site-footer">
@@ -49,11 +57,9 @@ export default function SiteFooter() {
       </div>
       <nav className="cixam-site-footer__legal" aria-label="Informations complémentaires">
         <ul>
-          <li><span>Mentions légales</span></li>
-          <li><span>Politique de confidentialité</span></li>
-          <li><span>Plan du site</span></li>
-          <li><span>Déclaration d’accessibilité</span></li>
-          <li><span>Gestion des cookies</span></li>
+          {legalLinks.map(({ href, label }) => (
+            <li key={href}><a href={href}>{label}</a></li>
+          ))}
         </ul>
       </nav>
     </footer>

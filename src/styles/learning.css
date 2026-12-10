@@ -3,6 +3,64 @@
   box-sizing: border-box;
 }
 
+.cixam-legal-main {
+  width: min(980px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 3rem 0 5rem;
+}
+
+.cixam-legal-notice {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e8c66a;
+  border-radius: 0.75rem;
+  background: #fff8df;
+  color: #594611;
+  line-height: 1.6;
+}
+
+.cixam-legal-sections {
+  display: grid;
+  gap: 1rem;
+}
+
+.cixam-legal-section {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(23, 32, 51, 0.08);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(23, 32, 51, 0.04);
+}
+
+.cixam-legal-section h2 {
+  margin: 0 0 0.9rem;
+  color: #172033;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+}
+
+.cixam-legal-section p {
+  margin: 0.65rem 0 0;
+  color: #4b5565;
+  line-height: 1.75;
+}
+
+.cixam-legal-section ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.cixam-legal-section a {
+  color: #1b70ed;
+  text-underline-offset: 0.18em;
+}
+
+.cixam-legal-section a:hover,
+.cixam-legal-section a:focus-visible {
+  color: #14533f;
+}
+
 .cixam-contact-page,
 .cixam-contact-page * {
   box-sizing: border-box;

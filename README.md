@@ -7,6 +7,7 @@ Plateforme de préparation à l’examen civique et site de formation, construit
 - `npm run dev` lance le serveur de développement Vite.
 - `npm run build` génère le site optimisé dans `dist/`.
 - `npm run preview` sert le build localement pour vérifier le rendu de production.
+- `npm test` exécute les tests du domaine et des adaptateurs avec le runner Node.js.
 
 ## Pages principales
 
@@ -43,3 +44,7 @@ Les chemins d’images des anciennes pages sont convertis en chemins `/assets/..
 - Les pages historiques ne peuvent charger que leurs scripts depuis `/assets/`. Les gestionnaires d’événements intégrés au HTML et les protocoles dangereux dans les liens sont retirés.
 - Le panier, la progression et le profil sont enregistrés dans le stockage local du navigateur. Ces données ne sont ni chiffrées ni protégées contre une modification par l’utilisateur ; elles ne doivent pas servir à l’authentification, à l’autorisation ou au stockage de données confidentielles. Les tableaux de bord de démonstration ne constituent pas une zone d’administration sécurisée.
 - Aucun backend ni contrôle d’accès serveur n’est configuré dans ce projet statique. Toute fonctionnalité de compte, paiement ou administration réelle devra être vérifiée et autorisée côté serveur.
+
+## Architecture
+
+La [documentation d’architecture](docs/architecture.md) décrit les principes de Clean Architecture adaptés au projet, distingue les mécanismes existants des évolutions nécessitant un backend, et couvre le routage, l’injection de dépendances, la sécurité, les données et le débogage.

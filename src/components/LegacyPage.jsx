@@ -10,7 +10,7 @@ import ProfileAvatar, { ProfileName } from './ProfileAvatar.jsx';
 import { CartCount } from './CartControls.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import TypewriterText from './TypewriterText.jsx';
-import { addCartItem } from '../lib/cart.js';
+import { useCart } from '../lib/cart.js';
 import { translateLegacyPage } from '../lib/legacyFrench.js';
 import { observeScrollReveal } from '../lib/scrollReveal.js';
 
@@ -47,6 +47,7 @@ function appendScript(sourceScript) {
 }
 
 export default function LegacyPage({ template, learnerDashboard = false, pageName = '' }) {
+  const { addItem } = useCart();
   const rootRef = useRef(null);
   const [loadError, setLoadError] = useState('');
   const [pageReady, setPageReady] = useState(false);
@@ -491,7 +492,7 @@ export default function LegacyPage({ template, learnerDashboard = false, pageNam
       const id = name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
 
       try {
-        addCartItem({
+        addItem({
           id,
           name,
           price: Number(priceMatch[2].replace(',', '.')),

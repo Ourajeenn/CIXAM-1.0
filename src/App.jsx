@@ -3,6 +3,7 @@ import LearningPage from './components/LearningPage.jsx';
 import LegacyPage from './components/LegacyPage.jsx';
 import PlaceholderPage from './components/PlaceholderPage.jsx';
 import ContactPage from './components/ContactPage.jsx';
+import LegalPage from './components/LegalPage.jsx';
 import { learningRoutePaths, placeholderPageRoutes } from './pageAliases.js';
 
 const placeholderPageNames = new Set(placeholderPageRoutes);
@@ -49,6 +50,17 @@ export default function App() {
   if (learningRoute && learningRoute !== 'candidat') return <LearningPage route={learningRoute} />;
 
   if (pageName === 'contact.html') return <ContactPage />;
+
+  if (
+    pageName === 'mentions-legales.html'
+    || pageName === 'politique-de-confidentialite.html'
+    || pageName === 'privacy-policy.html'
+    || pageName === 'plan-du-site.html'
+    || pageName === 'declaration-accessibilite.html'
+    || pageName === 'gestion-des-cookies.html'
+  ) {
+    return <LegalPage pageName={pageName} />;
+  }
 
   if (loadError) {
     return <main className="cixam-not-found" role="alert">Impossible de charger cette page : {loadError}</main>;

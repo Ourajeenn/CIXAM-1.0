@@ -35,6 +35,10 @@
 }
 
 .cixam-site-footer {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  margin-top: auto;
   padding: 3rem max(24px, calc((100% - 1120px) / 2)) 1.25rem;
   background: #0a1c3a;
   color: #f8f6f1;
